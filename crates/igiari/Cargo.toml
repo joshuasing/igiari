@@ -1,0 +1,15 @@
+[package]
+name = "igiari"
+description = "Renovate dependency update review CLI"
+documentation = "https://github.com/joshuasing/igiari"
+keywords = ["cli", "renovate"]
+categories = ["command-line-utilities"]
+
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+readme.workspace = true
+repository.workspace = true
+license.workspace = true
+
+[dependencies]

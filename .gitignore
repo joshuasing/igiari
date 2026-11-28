@@ -1,0 +1,19 @@
+# Project
+debug/
+target/
+**/*.rs.bk
+
+# Editors
+.vscode/
+.history/
+.idea/
+*.iml
+[._]*.s[a-v][a-z]
+!*.svg
+[._]*.sw[a-p]
+[._]s[a-rt-v][a-z]
+[._]ss[a-gi-z]
+[._]sw[a-p]
+
+# Other files
+.DS_Store
