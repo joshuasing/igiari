@@ -11,3 +11,6 @@ rust-version = "1.100.0"
 readme = "README.md"
 repository = "https://github.com/joshuasing/igiari"
 license = "ISC"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
