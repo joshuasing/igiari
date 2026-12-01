@@ -1,9 +1,9 @@
 [package]
 name = "igiari"
-description = "Renovate dependency update review CLI"
+description = "A fast, security-focused review tool for dependency update pull requests"
 documentation = "https://github.com/joshuasing/igiari"
-keywords = ["cli", "renovate"]
-categories = ["command-line-utilities"]
+keywords = ["cli", "renovate", "dependencies", "supply-chain", "security"]
+categories = ["command-line-utilities", "development-tools"]
 
 version.workspace = true
 edition.workspace = true
