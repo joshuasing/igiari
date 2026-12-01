@@ -85,7 +85,7 @@ jobs:
             run: cargo clippy --workspace --all-targets --locked -- -D warnings
 
   test:
-    name: "Test (${{ matrix.os }}"
+    name: "Test (${{ matrix.os }})"
     needs: [ deny ]
     strategy:
       fail-fast: false
