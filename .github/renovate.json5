@@ -1,0 +1,69 @@
+{
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  extends: [
+    'config:best-practices',
+    ':configMigration',
+    ':pinVersions',
+    ':rebaseStalePrs',
+    'schedule:weekly',
+    'docker:enableMajor',
+    'docker:pinDigests',
+    'preview:dockerCompose',
+    'preview:dockerVersions',
+    'customManagers:dockerfileVersions',
+    'customManagers:githubActionsVersions',
+    'helpers:pinGitHubActionDigests',
+  ],
+  semanticCommits: 'disabled',
+  commitMessagePrefix: 'all:',
+  commitMessageAction: 'update',
+  commitMessageTopic: '{{depName}}',
+  labels: [
+    'type: dependencies',
+  ],
+  minimumReleaseAge: '7 days',
+  internalChecksFilter: 'strict',
+  packageRules: [
+    {
+      matchManagers: ['cargo'],
+      rangeStrategy: 'bump',
+    },
+    {
+      matchManagers: ['cargo'],
+      matchFileNames: ['crates/*/Cargo.toml'],
+      commitMessagePrefix: '{{parentDir}}:',
+    },
+    {
+      matchManagers: ['rust-toolchain'],
+      commitMessagePrefix: 'rust-toolchain.toml:',
+    },
+    {
+      matchFileNames: ['.github/workflows/**'],
+      commitMessagePrefix: 'ci:',
+    },
+    {
+      matchUpdateTypes: ['pin', 'pinDigest'],
+      commitMessageAction: 'pin',
+    },
+    {
+      matchUpdateTypes: ['lockFileMaintenance'],
+      commitMessagePrefix: 'Cargo.lock:',
+      commitMessageAction: 'update',
+      commitMessageTopic: 'dependencies',
+    },
+    {
+      // Merging is blocked by rulesets until a reviewer approves.
+      description: 'Enable auto-merge on pull requests',
+      matchPackageNames: ['*'],
+      automerge: true,
+      automergeType: 'pr',
+    },
+  ],
+  osvVulnerabilityAlerts: true,
+  vulnerabilityAlerts: {
+    enabled: true,
+    addLabels: [
+      'type: security',
+    ],
+  },
+}
