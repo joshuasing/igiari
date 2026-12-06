@@ -1,14 +1,16 @@
 # igiari
 
-`igiari` is a fast, security-focused review tool for dependency update pull requests.
+[![Rust Build Status](https://github.com/joshuasing/igiari/actions/workflows/rust.yml/badge.svg)](https://github.com/joshuasing/igiari/actions/workflows/rust.yml)
+
+`igiari`[^name] is a fast, security-focused review tool for dependency update pull requests.
 
 > [!WARNING]
 > igiari is in early development and is not ready for use yet. Feedback and suggestions are welcome!
 
 ## Planned features
 
-- Triage: list open dependency pull requests across a repository, a list of repositories, or an organisation, with CI
-  and review status.
+- Triage: list open dependency pull requests from Renovate (other bots later) across a repository, a list of
+  repositories, or an organisation, with CI and review status.
 - Review queue: step through pull requests, and approve each one pinned to the reviewed commit.
 - Diff verification: check that only the expected files and the claimed packages and versions changed, and that every
   commit was authored and signed by the expected bot.
@@ -40,3 +42,5 @@ the [GitHub CLI](https://cli.github.com/).
 ## License
 
 igiari is licensed under the [ISC license](LICENSE).
+
+[^name]: [異議あり](https://en.wiktionary.org/wiki/異議あり), Japanese for ["Objection!"](https://en.wikipedia.org/wiki/Ace_Attorney).
